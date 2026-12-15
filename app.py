@@ -326,7 +326,13 @@ def reset():
 
 
 if __name__ == "__main__":
-    # ✅ init DB once at startup (Flask 3 compatible)
     init_db()
-    app.run(debug=True)
+
+    port = int(os.environ.get("PORT", 10000))
+
+    app.run(
+        host="0.0.0.0",
+        port=port,
+        debug=False
+    )
 
